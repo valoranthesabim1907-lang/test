@@ -1,0 +1,77 @@
+{
+  "name": "hosting-control-bot",
+  "version": "1.0.0",
+  "description": "Hosting Control Bot",
+  "author": "PresanS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron . --instance=1",
+    "build": "set CSC_IDENTITY_AUTO_DISCOVERY=false && electron-builder --win --x64",
+    "start-bot2": "electron . --instance=2",
+    "start-bot3": "electron . --instance=3",
+    "start-all": "start electron . --instance=1 && timeout /t 2 && start electron . --instance=2"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.presans.bot",
+    "productName": "Hosting Control Bot",
+    "forceCodeSigning": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "certificateFile": null,
+      "sign": null,
+      "signAndEditExecutable": false,
+      "signDlls": false,
+      "signingHashAlgorithms": null,
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Hosting Control Bot",
+      "installerLanguages": [
+        "tr_TR",
+        "en_US"
+      ],
+      "language": "1055"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "update_notify.html",
+      "update_progress.html",
+      "update_done.html",
+      "update_error.html"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/hosting_svc.exe",
+        "to": "backend/hosting_svc.exe"
+      },
+      {
+        "from": "site_config.json",
+        "to": "backend/site_config.json"
+      }
+    ],
+    "asar": true,
+    "extraFiles": [
+      {
+        "from": "bot-instance-starter.vbs",
+        "to": "bot-instance-starter.vbs"
+      }
+    ]
+  }
+}

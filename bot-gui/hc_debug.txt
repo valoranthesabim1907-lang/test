@@ -1,0 +1,2 @@
+Polling thread başladı: 2026-02-23 18:28:14.473688
+[18:28:14] HATA: HTTP Error 403: Forbidden

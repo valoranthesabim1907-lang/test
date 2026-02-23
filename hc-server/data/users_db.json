@@ -1,0 +1,18 @@
+{
+  "kaan34": {
+    "pw": "76c53e8f6abd5f3a61f1e20b8747cf13785c48ce615d45d4876a86e22c23d531",
+    "pw_plain": "Kaan34",
+    "approved": true,
+    "max_dev": 1,
+    "expires": "2026-03-25T21:51:16.418371",
+    "active": [
+      "3C:7C:3F:BA:68:F8"
+    ],
+    "macler": [
+      "3C:7C:3F:BA:68:F8"
+    ],
+    "locked": false,
+    "site": "",
+    "reg_date": "2026-02-23T21:51:11.352038"
+  }
+}

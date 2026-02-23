@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#07070d;color:#ddddf5;font-family:'Segoe UI',system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center}
+.ico{font-size:42px}
+.title{font-size:16px;font-weight:800;color:#4ade80;letter-spacing:-.3px}
+.msg{font-size:11px;color:#7070a0;line-height:1.7}
+button{margin-top:4px;padding:11px 34px;background:linear-gradient(135deg,#6d28d9,#4f46e5);border:none;color:#fff;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;transition:filter .15s}
+button:hover{filter:brightness(1.15)}
+</style>
+</head>
+<body>
+<div class="ico">✅</div>
+<div class="title">Güncelleme Hazır!</div>
+<div class="msg" id="msg"></div>
+<button onclick="require('electron').ipcRenderer.send('done-tamam')">Kurulumu Başlat</button>
+<script>
+const { ipcRenderer } = require('electron');
+const p = new URLSearchParams(location.search);
+document.getElementById('msg').innerHTML = 'v' + p.get('yeni') + ' başarıyla indirildi.<br>Kurulum başlayacak ve uygulama kapanacak.<br>Kurulum bitince tekrar açabilirsiniz.';
+</script>
+</body>
+</html>

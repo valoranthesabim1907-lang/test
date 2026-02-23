@@ -1,0 +1,16 @@
+{
+  "3C:7C:3F:BA:68:F8": {
+    "mac": "3C:7C:3F:BA:68:F8",
+    "hostname": "DESKTOP-0NC8IBJ",
+    "username": "TechnoKaan",
+    "win_release": "10",
+    "ilk_calisma": "2026-02-23T21:51:11.353038",
+    "son_calisma": "2026-02-23T21:51:21.194779",
+    "calisma_sayisi": 2,
+    "kullanicilar": [
+      "kaan34"
+    ],
+    "engellendi": false,
+    "max_kullanici": 0
+  }
+}

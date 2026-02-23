@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#07070d;color:#ddddf5;font-family:'Segoe UI',system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none}
+.tb{padding:13px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1a1a35;-webkit-app-region:drag}
+.tb-ico{font-size:17px}
+.tb-txt{font-size:13px;font-weight:600;letter-spacing:.3px}
+.body{flex:1;padding:22px;display:flex;flex-direction:column;gap:14px}
+.vrow{display:flex;align-items:center;gap:10px}
+.vbox{flex:1;background:#0d0d1f;border:1px solid #1e1e3a;border-radius:10px;padding:14px;text-align:center}
+.vlabel{font-size:9px;color:#5a5a80;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+.vval{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.vval.old{color:#f87171}.vval.new{color:#4ade80}
+.arrow{font-size:22px;color:#3a3a60}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.4px}
+.notes{background:#0d0d1f;border:1px solid #1e1e3a;border-radius:10px;padding:14px;font-size:12px;line-height:1.7;max-height:100px;overflow-y:auto}
+.notes::-webkit-scrollbar{width:3px}.notes::-webkit-scrollbar-track{background:transparent}.notes::-webkit-scrollbar-thumb{background:#2a2a50;border-radius:2px}
+.warn{display:flex;align-items:center;gap:8px;background:#1c0c00;border:1px solid #92400e;border-radius:8px;padding:10px 13px;font-size:11px;color:#fb923c}
+.btns{display:flex;gap:10px;margin-top:4px}
+button{flex:1;padding:12px;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:filter .15s,transform .1s}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+.btn-go{color:#fff}
+.btn-skip{background:#131326;color:#6868a0;border:1px solid #1e1e3a}
+</style>
+</head>
+<body>
+<div class="tb" id="tb"><span class="tb-ico" id="tb-ico"></span><span class="tb-txt" id="tb-txt"></span></div>
+<div class="body">
+  <div class="vrow">
+    <div class="vbox"><div class="vlabel">Mevcut Sürüm</div><div class="vval old" id="ver-eski"></div></div>
+    <div class="arrow">→</div>
+    <div class="vbox"><div class="vlabel">Yeni Sürüm</div><div class="vval new" id="ver-yeni"></div></div>
+  </div>
+  <div><span class="badge" id="badge"></span></div>
+  <div class="notes" id="notes"></div>
+  <div class="warn" id="warn" style="display:none">⚠&nbsp; Bu güncelleme zorunludur. Güncellemezseniz uygulama kapanır.</div>
+  <div class="btns">
+    <button class="btn-go" id="btn-go" onclick="karar(true)"></button>
+    <button class="btn-skip" id="btn-skip" onclick="karar(false)">Sonra</button>
+  </div>
+</div>
+<script>
+const { ipcRenderer } = require('electron');
+const p = new URLSearchParams(location.search);
+const zorunlu = p.get('zorunlu') === '1';
+const mevcut  = p.get('mevcut')  || '?';
+const yeni    = p.get('yeni')    || '?';
+const notlar  = p.get('notlar')  || '';
+
+document.getElementById('tb').style.background        = zorunlu ? '#130808' : '#0a0a1a';
+document.getElementById('tb').style.borderBottomColor = zorunlu ? '#3d1010' : '#1a1a35';
+document.getElementById('tb-ico').textContent         = zorunlu ? '🔴' : '🚀';
+document.getElementById('tb-txt').textContent         = zorunlu ? 'Zorunlu Güncelleme' : 'Güncelleme Mevcut';
+document.getElementById('tb-txt').style.color         = zorunlu ? '#ff8080' : '#9090d0';
+document.getElementById('ver-eski').textContent = 'v' + mevcut;
+document.getElementById('ver-yeni').textContent = 'v' + yeni;
+
+const badge = document.getElementById('badge');
+if (zorunlu) {
+  badge.textContent = '⚠ Zorunlu Güncelleme';
+  badge.style.cssText = 'background:#2d0a0a;color:#f87171;border:1px solid #7f1d1d';
+} else {
+  badge.textContent = '✦ Yeni Sürüm Hazır';
+  badge.style.cssText = 'background:#0a1f12;color:#4ade80;border:1px solid #166534';
+}
+
+document.getElementById('notes').innerHTML = notlar.split('\n').map(l => `<div style="margin:3px 0;color:#a0a0c0">${l}</div>`).join('');
+if (zorunlu) document.getElementById('warn').style.display = 'flex';
+
+const btnGo = document.getElementById('btn-go');
+btnGo.textContent = zorunlu ? '🔴 Şimdi Güncelle' : '🚀 Güncelle';
+btnGo.style.background = zorunlu ? 'linear-gradient(135deg,#dc2626,#991b1b)' : 'linear-gradient(135deg,#6d28d9,#4f46e5)';
+if (zorunlu) document.getElementById('btn-skip').style.display = 'none';
+
+function karar(k) { ipcRenderer.send('upd-karar', k); }
+</script>
+</body>
+</html>
